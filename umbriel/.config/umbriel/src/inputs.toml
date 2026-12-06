@@ -25,7 +25,7 @@ natural_scroll = false # Omit to preserve the libinput default
 left_handed = false
 # accel_profile = "flat"                        # Omit to preserve the libinput default
 sensitivity = 0.0      # Pointer speed, -1.0 to 1.0
-scroll_wheel_step = 60 # Logical pixels per layout-scroll action, 1-1000
+#scroll_wheel_step = 60 # Logical pixels per layout-scroll action, 1-1000
 # scroll_button = "MouseBack"
 # scroll_button_lock = false
 

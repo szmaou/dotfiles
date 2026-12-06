@@ -8,9 +8,9 @@
 [keybinds]
 "Mod+Escape" = "session-quit"
 "Mod+Return" = "spawn foot"
-"Mod+E" = "spawn thunar"
-"Mod+B" = "spawn helium-browser"
-"Mod+A" = "spawn noctalia msg panel-toggle launcher"
+"Mod+E" = "spawn luciole"
+"Mod+B" = "spawn firefox"
+"Mod+D" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = "window-close"
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Slash" = "cheatsheet-toggle"
