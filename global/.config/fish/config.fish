@@ -3,15 +3,12 @@ set -gx EDITOR nvim
 set -gx VISUAL nvim
 
 # Custom exports
-set -gx CARGO_HOME "$HOME/.local/share/cargo"
-set -gx RUSTUP_HOME "$HOME/.local/share/rustup"
-set -gx GOPATH "$HOME/.local/share/go"
-
-# Format man pages
-set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -gx CARGO_HOME $HOME/.local/share/cargo
+set -gx RUSTUP_HOME $HOME/.local/share/rustup
+set -gx GOPATH $HOME/.local/share/go
 
 # PATH
-fish_add_path "$CARGO_HOME/bin" "$GOPATH/bin" "$HOME/.local/share/npm/bin"
+fish_add_path $HOME/.local/bin $CARGO_HOME/bin $GOPATH/bin $HOME/.local/share/npm/bin $HOME/.local/share/bun/bin 
 
 if status is-interactive
 
@@ -23,7 +20,6 @@ if status is-interactive
     alias ll "eza -l --icons --group-directories-first"
     alias la "eza -la --icons --group-directories-first"
     alias tree "eza --tree --icons"
-    alias dot '/usr/bin/git --git-dir=$HOME/Public/dotfiles/ --work-tree=$HOME'
     alias cls "printf '\033[2J\033[3J\033[1;1H'"
     alias edit sudoedit
     alias n nvim
