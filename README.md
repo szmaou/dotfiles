@@ -16,36 +16,18 @@
 - `umbriel/` — Umbriel config (compositor, keybinds, window rules), autostart on tty1
 - `hyprland/` — Hyprland Lua config (kompositor alternatif), autostart on tty1
 
-### Quick install
-
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/szmaou/dotfiles/main/install.sh)
-```
-
-Clone repo ke `~/.dotfiles` (atau `$DOTFILES_DIR`) lalu langsung menjalankan installer. Butuh `git` dan `stow`.
-
 ### Install
 
 ```bash
 git clone https://github.com/szmaou/dotfiles.git ~/.dotfiles && cd ~/.dotfiles
-./install.sh                       # pilih bahasa lalu paket lewat whiptail, backup, stow ke $HOME
-./install.sh --lang=id             # pesan bahasa Indonesia
-./install.sh --install-core        # install umbriel + noctalia + dependensi (official + AUR)
-./install.sh --dry-run             # lihat rencana tanpa mengubah apa pun
-./install.sh --unlink              # lepas symlink
+stow --no-folding -d . -t ~ global
+stow --no-folding -d . -t ~ umbriel   # atau hyprland, jangan keduanya
 ```
 
-**Flags:**
-- `--install-core` — install umbriel-git, noctalia, dan dependensi mereka saja. Butuh `sudo` dan `paru` (auto-bootstrap jika belum ada).
-- `--dry-run` — simulasi, tidak menulis file.
-- `--yes` — non-interaktif, skip prompt (kombinasi `--dry-run --yes` aman untuk CI).
-- `--only=global,umbriel` — batasi paket config yang di-link.
-- `--unlink` — hapus symlink tanpa hapus file di repo.
-
-Butuh `stow`. Backup file lama masuk `~/.dotfiles-backup/<timestamp>/`.
+Butuh `stow`. Daftar paket sistem (official, AUR, flatpak) ada di `pkg.txt`.
 
 ### Hyprland (alternatif)
-`hyprland/` berisi config Lua untuk Hyprland sebagai alternatif `umbriel/`. Keduanya sama-sama menyediakan `~/.config/fish/conf.d/autostart.fish`, jadi **hanya satu yang boleh ter-stow**. Installer menolak memilih keduanya sekaligus.
+`hyprland/` berisi config Lua untuk Hyprland sebagai alternatif `umbriel/`. Keduanya sama-sama menyediakan `~/.config/fish/conf.d/autostart.fish`, jadi **hanya satu yang boleh ter-stow**.
 
 Ganti kompositor dengan stow manual:
 ```bash
